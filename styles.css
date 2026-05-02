@@ -1,0 +1,172 @@
+/* ═══════════════════════════════════════════════
+   styles.css — Calculadora Básica
+   ITZEL CANO RIVAS -  UVEG 2026
+═══════════════════════════════════════════════ */
+
+/* VARIABLES GLOBALES */
+:root {
+  --bg-page:        #c8c8dc;
+  --bg-calc:        #16213e;
+  --bg-pantalla:    #f2f2ff;
+  --bg-btn-num:     #1f2d50;
+  --bg-btn-op:      #e94560;
+  --bg-btn-igual:   #f5a623;
+  --bg-btn-clear:   #2e4057;
+  --color-texto:    #e0e0f0;
+  --color-pantalla: #1900ff;
+  --color-sombra:   #0d0d1a;
+  --borde-calc:     2px solid #e94560;
+  --borde-btn:      1px solid #2a3a60;
+  --radio:          6px;
+  --font-mono:      'Share Tech Mono', monospace;
+  --font-display:   'Bebas Neue', sans-serif;
+}
+
+/* SELECTOR DE ELEMENTO: * body h1 button footer */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(233, 69, 96, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 255, 204, 0.05) 0%, transparent 50%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  letter-spacing: 0.18em;
+  color: var(--color-pantalla);
+  text-shadow: 0 0 12px rgba(0, 255, 204, 0.5);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+button {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--color-texto);
+  background-color: var(--bg-btn-num);
+  border: var(--borde-btn);
+  border-radius: var(--radio);
+  padding: 16px 0;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.08s, box-shadow 0.15s;
+  box-shadow: 0 3px 0 var(--color-sombra);
+  user-select: none;
+}
+
+button:hover {
+  background-color: #29426e;
+  box-shadow: 0 3px 0 var(--color-sombra), 0 0 8px rgba(255,255,255,0.04);
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-sombra);
+}
+
+footer {
+  margin-top: 18px;
+  font-size: 0.72rem;
+  color: rgba(7, 4, 96, 0.815);
+  letter-spacing: 0.1em;
+}
+
+/* SELECTOR DE ID: #calculadora  #pantalla */
+#calculadora {
+  background-color: var(--bg-calc);
+  border: var(--borde-calc);
+  border-radius: 12px;
+  padding: 28px 24px;
+  width: 320px;
+  box-shadow:
+    0 0 40px rgba(233, 69, 96, 0.2),
+    0 0 80px rgba(0, 255, 204, 0.05),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+#pantalla {
+  background-color: var(--bg-pantalla);
+  border: 1px solid rgba(0, 255, 204, 0.25);
+  border-radius: var(--radio);
+  color: var(--color-pantalla);
+  font-family: var(--font-mono);
+  font-size: 1.9rem;
+  text-align: right;
+  padding: 14px 16px;
+  width: 100%;
+  margin-bottom: 20px;
+  letter-spacing: 0.06em;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.6), 0 0 6px rgba(0,255,204,0.1);
+  min-height: 64px;
+  word-break: break-all;
+  transition: box-shadow 0.2s;
+}
+
+#pantalla.activa {
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.6), 0 0 14px rgba(0,255,204,0.35);
+}
+
+/* SELECTOR DE CLASE: .grid-botones .btn-operacion .btn-igual .btn-clear .btn-cero */
+.grid-botones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn-operacion {
+  background-color: var(--bg-btn-op);
+  color: #fff;
+  font-size: 1.2rem;
+  border-color: #c73050;
+  box-shadow: 0 3px 0 #7a1a2e;
+}
+
+.btn-operacion:hover {
+  background-color: #ff5a78;
+  box-shadow: 0 3px 0 #7a1a2e, 0 0 10px rgba(233, 69, 96, 0.4);
+}
+
+.btn-igual {
+  background-color: var(--bg-btn-igual);
+  color: #1a1a2e;
+  font-size: 1.3rem;
+  font-weight: bold;
+  border-color: #c47d0f;
+  box-shadow: 0 3px 0 #7a4d00;
+}
+
+.btn-igual:hover {
+  background-color: #ffc04d;
+  box-shadow: 0 3px 0 #7a4d00, 0 0 12px rgba(245, 166, 35, 0.45);
+}
+
+.btn-clear {
+  background-color: var(--bg-btn-clear);
+  color: #ff7e9a;
+  border-color: #3a5070;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  grid-column: span 2;
+  box-shadow: 0 3px 0 #1a2535;
+}
+
+.btn-clear:hover {
+  background-color: #3a5575;
+  box-shadow: 0 3px 0 #1a2535, 0 0 8px rgba(255,126,154,0.2);
+}
+
+.btn-cero {
+  grid-column: span 2;
+}

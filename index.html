@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Básica</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&display=swap" rel="stylesheet" />
+
+  <!-- Hoja de estilos externa -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- TÍTULO PRINCIPAL -->
+  <h1>Calculadora Básica</h1>
+
+  <!-- SECCIÓN PRINCIPAL DE LA CALCULADORA -->
+  <section id="calculadora">
+
+    <!-- PANTALLA / DISPLAY -->
+    <div id="pantalla">0</div>
+
+    <!-- CUADRÍCULA DE BOTONES -->
+    <div class="grid-botones">
+
+      <!-- Fila 1: C y operaciones -->
+      <button class="btn-clear" onclick="limpiar()">C</button>
+      <button class="btn-operacion" onclick="agregarOperacion('/')">÷</button>
+      <button class="btn-operacion" onclick="agregarOperacion('*')">×</button>
+
+      <!-- Fila 2: 7 8 9 - -->
+      <button onclick="agregarNumero('7')">7</button>
+      <button onclick="agregarNumero('8')">8</button>
+      <button onclick="agregarNumero('9')">9</button>
+      <button class="btn-operacion" onclick="agregarOperacion('-')">−</button>
+
+      <!-- Fila 3: 4 5 6 + -->
+      <button onclick="agregarNumero('4')">4</button>
+      <button onclick="agregarNumero('5')">5</button>
+      <button onclick="agregarNumero('6')">6</button>
+      <button class="btn-operacion" onclick="agregarOperacion('+')">+</button>
+
+      <!-- Fila 4: 1 2 3 + botón igual -->
+      <button onclick="agregarNumero('1')">1</button>
+      <button onclick="agregarNumero('2')">2</button>
+      <button onclick="agregarNumero('3')">3</button>
+      <button class="btn-igual" onclick="calcularResultado()" style="grid-row: span 2;">=</button>
+
+      <!-- Fila 5: 0 y decimal -->
+      <button class="btn-cero" onclick="agregarNumero('0')">0</button>
+      <button onclick="agregarNumero('.')">.</button>
+
+    </div>
+  </section>
+
+  <footer>ITZEL CANO RIVAS - UVEG 2026</footer>
+
+  <!-- Script externo -->
+  <script src="script.js"></script>
+
+</body>
+</html>
